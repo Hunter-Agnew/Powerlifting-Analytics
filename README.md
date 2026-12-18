@@ -1,12 +1,28 @@
 # Powerlifting Analytics
 
-**Download the repository ZIP** from the green Code menu, unzip it and open [index.html](index.html) in a browser. Everything runs locally. No installation, account or upload required.
+**How much does the size of a competition change your chances of winning?**
+
+As a competitive powerlifter, I wanted to know what total I should aim for before signing up for a meet. I built a dashboard that uses past competitions to estimate how often a projected squat, bench press and deadlift would win.
+
+In one example, a **740 kg total** wins the lifter’s weight class in **80%** of simulated 60-person meets. With 120 competitors, the same total wins **53%** of the time.
+
+[View the simulator](simulator.png) · [Download the dashboard and data](https://github.com/Hunter-Agnew/Powerlifting-Analytics/archive/refs/heads/main.zip) · [See how I tested the forecasts](methods.md#meet-simulator-and-2025-backtest)
+
+![Meet simulator showing a lifter’s chances of winning and the total needed to reach a chosen goal](simulator.png)
 
 ## Meet simulator
 
-Select **Meet simulator** to estimate what it takes to win by DOTS or place by total. Enter the planned number of participants across the whole meet, including yourself. Select the federation, testing category, sex, division, equipment, bodyweight and class. Enter each projected lift in kg.
+Unzip the download and open **index.html** in a browser. Everything runs locally. No installation, account or upload required.
 
-For example, a 98 kg men's raw Open lifter at a USPA tested meet projects 275 / 165 / 300 kg. The same 740 kg total gives very different estimates as the meet grows.
+1. Open **Meet simulator** and enter the total number of competitors at the meet, including yourself.
+2. Choose the competition and lifter categories, then enter your bodyweight, weight class and projected lifts in kilograms.
+3. Change the number of competitors while keeping your lifts the same. Compare your odds of winning your weight class with your odds of leading the division across weight classes.
+
+Your **total** is the sum of your three lifts. **DOTS** adjusts that total for bodyweight so athletes in different weight classes can be compared.
+
+### One lifter, three meet sizes
+
+This example uses a 98 kg lifter in the men’s raw Open division at a tested USPA meet. A 275 kg squat, 165 kg bench press and 300 kg deadlift add up to 740 kg.
 
 | Roster | Highest DOTS in division | Win the 100 kg class |
 | ---: | ---: | ---: |
@@ -16,9 +32,9 @@ For example, a 98 kg men's raw Open lifter at a USPA tested meet projects 275 / 
 
 For 60 participants, the model's **90% targets** are 508.03 DOTS (820 kg at this bodyweight in 2.5 kg steps) and 770 kg for a class win. Change the minimum field size to five to see whether a Best Lifter award is even possible in enough replays.
 
-![Meet simulation with reverse targets and historical forecast checks](simulator.png)
+### How well did it work?
 
-**How well did it work?** I used 2022–24 fields and evaluated 2025 entrants using their achieved scores. A class win was forecast 54.4% of the time and recorded 56.3% of the time across 17,241 supported entries. For 22,935 division entries, the model forecast 25.2% highest-DOTS finishes and 24.4% actually led on DOTS. The top forecast band was too optimistic, averaging 90.9% against 85.5% observed. The archive supplies placings but lacks a consistent Best Lifter award field. The simulator reconstructs that outcome.
+I used 2022–24 fields and evaluated 2025 entrants using their achieved scores. A class win was forecast 54.4% of the time and recorded 56.3% of the time across 17,241 supported entries. For 22,935 division entries, the model forecast 25.2% highest-DOTS finishes and 24.4% actually led on DOTS. The top forecast band was too optimistic, averaging 90.9% against 85.5% observed. The archive supplies placings but lacks a consistent Best Lifter award field. The simulator reconstructs that outcome.
 
 [Backtest design](methods.md#meet-simulator-and-2025-backtest) · [Replay code](meets.py) · [Aggregate fields and validation](meets.json)
 
