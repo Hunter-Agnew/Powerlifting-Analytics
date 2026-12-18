@@ -1,0 +1,1699 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  />
+  <title>Powerlifting Analytics · Hunter Agnew</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f3ed;
+      color: #192f2c;
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+    }
+    main,
+    header > div {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+    header {
+      background: #102f2c;
+      color: white;
+      padding: 28px 0 38px;
+    }
+    .top,
+    section,
+    .row,
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+    }
+    .kicker,
+    label,
+    small {
+      font:
+        bold 12px/1.45 ui-monospace,
+        monospace;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .kicker {
+      color: #c1f68c;
+    }
+    h1 {
+      font-size: clamp(35px, 5vw, 62px);
+      letter-spacing: -0.055em;
+      line-height: 1.06;
+      margin: 32px 0 12px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+      font-size: 26px;
+    }
+    header p {
+      color: #cfddd7;
+      margin: 0;
+    }
+    p {
+      margin: 10px 0;
+      color: #425653;
+    }
+    section {
+      align-items: stretch;
+      margin: 22px 0;
+    }
+    article,
+    aside {
+      background: white;
+      border: 1px solid #dae0d9;
+      border-radius: 14px;
+      padding: 25px;
+      min-width: 0;
+      flex: 1;
+    }
+    aside {
+      flex: 0 0 294px;
+    }
+    select,
+    input {
+      font: 16px system-ui;
+      color: #17352c;
+      background: #f7f8f5;
+      border: 1px solid #cdd7d1;
+      padding: 9px;
+      border-radius: 6px;
+      width: 100%;
+      margin-top: 4px;
+    }
+    label {
+      display: block;
+      flex: 1;
+      min-width: 0;
+    }
+    aside label {
+      margin-top: 12px;
+    }
+    .stats {
+      margin: 20px 0;
+      align-items: start;
+      flex-wrap: wrap;
+    }
+    .stats div {
+      flex: 1;
+    }
+    b {
+      display: block;
+      font-size: clamp(27px, 3vw, 41px);
+      letter-spacing: -0.05em;
+      line-height: 1.25;
+    }
+    small {
+      color: #51635d;
+    }
+    .pill {
+      background: #dff7c6;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font: 600 13px system-ui;
+    }
+    .fine,
+    footer {
+      font-size: 14px;
+    }
+    svg {
+      width: 100%;
+      display: block;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 650;
+    }
+    details {
+      border-top: 1px solid #dae0d9;
+      padding-top: 14px;
+      margin-top: 20px;
+    }
+    footer {
+      padding: 0 0 40px;
+    }
+    .call {
+      padding: 14px;
+      background: #eef5ea;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+    .row {
+      flex-wrap: wrap;
+    }
+    .row label {
+      min-width: 90px;
+    }
+    [hidden] {
+      display: none;
+    }
+    @media (max-width: 800px) {
+      section {
+        display: block;
+      }
+      article,
+      aside {
+        padding: 18px;
+        margin-bottom: 16px;
+      }
+      aside {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      aside h2 {
+        grid-column: 1/-1;
+        margin: 0;
+      }
+      aside label {
+        margin-top: 4px;
+      }
+      .top {
+        flex-wrap: wrap;
+      }
+      .stats {
+        gap: 10px;
+      }
+      .stats div {
+        flex-basis: 40%;
+      }
+    }
+    button {
+      border: 1px solid #c6d2cc;
+      border-radius: 7px;
+      padding: 9px 14px;
+      background: white;
+      color: #17352c;
+      font: 600 14px system-ui;
+      cursor: pointer;
+    }
+    button[aria-pressed="true"] {
+      background: #135047;
+      color: white;
+      border-color: #135047;
+    }
+    button:disabled {
+      opacity: 0.38;
+      cursor: default;
+    }
+    button:hover:not(:disabled) {
+      outline: 2px solid #6c9e7d;
+    }
+    nav,
+    .controls,
+    #legend {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 17px 0;
+    }
+    nav button {
+      flex: 1;
+      font-size: 16px;
+    }
+    #study article {
+      margin-bottom: 20px;
+    }
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 32px;
+    }
+    .split > div {
+      min-width: 0;
+    }
+    #legend {
+      font-size: 14px;
+      font-weight: 650;
+    }
+    #trend {
+      font: 15px system-ui;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    table {
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+      width: 100%;
+      border-collapse: collapse;
+    }
+    td,
+    th {
+      text-align: right;
+      padding: 11px 6px;
+      border-bottom: 1px solid #dce6e0;
+      white-space: nowrap;
+    }
+    tr:first-child {
+      background: #edf3ed;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    h3 {
+      letter-spacing: -0.025em;
+      margin: 16px 0;
+    }
+    @media (max-width: 950px) {
+      .filters {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .split {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+    @media (max-width: 600px) {
+      .filters {
+        grid-template-columns: 1fr 1fr;
+      }
+      .top {
+        flex-wrap: wrap;
+      }
+      nav button {
+        font-size: 14px;
+        padding: 8px;
+      }
+      td,
+      th {
+        font-size: 12px;
+        padding: 9px 5px;
+      }
+      #study button {
+        padding: 7px 10px;
+      }
+      .scroll {
+        padding-bottom: 5px;
+      }
+      #trend {
+        font-size: 18px;
+      }
+    }
+    #mstats {
+      padding: 18px;
+      background: #113c36;
+      color: white;
+      border-radius: 10px;
+    }
+    #mstats small {
+      color: #daf4cc;
+    }
+    #simulator > article {
+      margin-bottom: 20px;
+    }
+    #simulator .row {
+      gap: 10px;
+    }
+    #mstats b {
+      font-size: clamp(26px, 3vw, 39px);
+    }
+    #simulator .top {
+      flex-wrap: wrap;
+    }
+    #mcal {
+      overflow: auto;
+    }
+    @media (max-width: 600px) {
+      nav {
+        gap: 4px;
+      }
+      nav button {
+        font-size: 12px;
+        padding: 7px 2px;
+      }
+      #simulator aside .row {
+        display: contents;
+      }
+      #mstats {
+        padding: 12px;
+      }
+      #mstats div {
+        flex-basis: 43%;
+      }
+    }
+    .meetRow {
+      display: grid;
+      grid-template-columns: 60px 1fr 1fr;
+      gap: 10px;
+      align-items: center;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+    .meetRow div {
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+  </style>
+  <header>
+    <div>
+      <div class="top">
+        <span class="kicker"
+          >Hunter Agnew &nbsp; / &nbsp; Powerlifting Analytics</span
+        ><small style="color: white">OpenPowerlifting · 2015–2025 study</small>
+      </div>
+      <h1 id="heading">How does your total stack up?</h1>
+      <p id="intro">
+        Enter your raw or equipped total in kilograms. Compare your DOTS score
+        with lifters in the same category.
+      </p>
+    </div>
+  </header>
+  <main>
+    <nav>
+      <button id="studyBtn">Category comparison</button
+      ><button id="calcBtn">Strength calculator</button>
+      <button id="meetBtn">Meet simulator</button>
+    </nav>
+    <div id="study">
+      <article>
+        <div class="top">
+          <h2>How do the strongest lifters compare?</h2>
+          <button id="resetStudy">Reset filters</button>
+        </div>
+        <p>
+          Choose a DOTS cutoff within each category. P90+ compares the top 10%
+          of Tested with the top 10% of Untested / Unspecified. Each lifter
+          contributes one latest result across both categories.
+        </p>
+        <div class="filters">
+          <label
+            >Years<select id="period">
+              <option>2023–25</option>
+              <option>2015–22</option>
+              <option>2015–25</option>
+            </select></label
+          >
+          <label
+            >Federation<select id="fed">
+              <option>USPA</option>
+              <option>WRPF</option>
+              <option>All</option>
+            </select></label
+          >
+          <label
+            >Equipment<select id="eq">
+              <option>Raw</option>
+              <option>Wraps</option>
+              <option>Single-ply</option>
+              <option>Mixed</option>
+            </select></label
+          >
+          <label
+            >Sex<select id="sx">
+              <option>M</option>
+              <option>F</option>
+            </select></label
+          >
+          <label
+            >Age<select id="ages">
+              <option>All</option>
+              <option>18–23</option>
+              <option>24–39</option>
+              <option>40–49</option>
+              <option>50–69</option>
+            </select></label
+          >
+          <label
+            >Weight · kg<select id="weights">
+              <option>All</option>
+              <option>≤60</option>
+              <option>60–75</option>
+              <option>75–90</option>
+              <option>90–105</option>
+              <option>105–120</option>
+              <option>&gt;120</option>
+            </select></label
+          >
+        </div>
+        <div id="levels" class="controls" aria-label="DOTS cutoff"></div>
+        <p class="call" aria-live="polite" id="summary"></p>
+        <div id="output">
+          <div class="split">
+            <div>
+              <h3>Mean performance gap</h3>
+              <div id="legend"></div>
+              <svg
+                id="trend"
+                viewBox="0 0 500 288"
+                role="img"
+                aria-label="Percentage gap in mean performance above each DOTS cutoff"
+              ></svg>
+              <p id="difference" class="fine"></p>
+            </div>
+            <div>
+              <div class="top">
+                <h3 id="titleRow"></h3>
+                <label style="flex: 0 0 83px"
+                  >Units<select id="units">
+                    <option>kg</option>
+                    <option>lb</option>
+                  </select></label
+                >
+              </div>
+              <div class="scroll" id="counts"></div>
+              <p class="fine">
+                T = Tested · U = Untested / Unspecified. Positive gaps indicate
+                a higher mean in U. Brackets show approximate 95% confidence
+                intervals for the gap.
+              </p>
+            </div>
+          </div>
+          <details id="adjustment" open>
+            <summary id="adjustTitle"></summary>
+            <p>
+              Compare lifters at the same modeled bodyweight, age and meet year.
+              The top groups still qualify at separate DOTS thresholds. The
+              adjustment cannot account for all differences in who enters.
+            </p>
+            <div class="scroll" id="adjustTable"></div>
+          </details>
+        </div>
+        <details>
+          <summary>Does the 2022 finding hold up? · Men’s USPA study</summary>
+          <p>
+            The original notebook compared groups above a cutoff labeled P80.
+            Its index actually selected P81, and the equipment filter included
+            more than raw lifters. These fixed comparisons use P81 in each
+            category. The new analysis retains one result per lifter and
+            separates the periods.
+          </p>
+          <div class="scroll" id="revisit"></div>
+          <p class="fine">
+            The original means came from 5,000 draws per group with replacement.
+            Later rows show distinct lifter counts (T / U). Mixed includes raw,
+            wraps and single-ply. This is a sensitivity check using a newer
+            archive.
+          </p>
+        </details>
+        <details>
+          <summary>Which records are included?</summary>
+          <p>
+            Full-power meets with all three lifts recorded, ages 18–69. Mixed
+            pools Raw, Wraps and Single-ply. Weight bands include the upper
+            bound. Each group needs 100 lifters per category before filtering
+            and 30 per category above a cutoff. Disabled buttons indicate sparse
+            samples. Small tails are particularly sensitive to individual
+            competitors.
+          </p>
+          <p>
+            Percentages compare averages above a DOTS cutoff, rather than
+            individual lift records at exactly that percentile. Each interval
+            reflects sampling variation. Separate cutoffs select on a score
+            built from these same lifts. These comparisons cannot isolate a drug
+            effect.
+          </p>
+        </details>
+      </article>
+    </div>
+    <div id="calculator">
+      <section>
+        <aside>
+          <h2>Your performance</h2>
+          <label
+            >Sex category<select id="sex">
+              <option>M</option>
+              <option>F</option>
+            </select></label
+          >
+          <label
+            >Equipment<select id="gear">
+              <option>Raw</option>
+              <option>Wraps</option>
+              <option>Single-ply</option>
+            </select></label
+          >
+          <label
+            >Age in years<input
+              id="age"
+              type="number"
+              value="28"
+              min="18"
+              max="69"
+          /></label>
+          <label
+            >Bodyweight · kg<input
+              id="weight"
+              type="number"
+              value="98"
+              step="any"
+              min="30"
+              max="300"
+          /></label>
+          <label
+            >Three-lift total · kg<input
+              id="total"
+              type="number"
+              value="700"
+              step="any"
+              min="50"
+              max="1500"
+          /></label>
+          <label
+            >Comparison pool<select id="pool">
+              <option>All</option>
+              <option>Tested</option>
+              <option>Untested / Unspecified</option>
+              <option>USAPL</option>
+              <option>USPA tested</option>
+            </select></label
+          >
+          <label
+            >Bodyweight filter<select id="size">
+              <option>All weights</option>
+              <option>My weight band</option>
+            </select></label
+          >
+        </aside>
+        <article aria-live="polite">
+          <div class="top">
+            <h2>Peer standing</h2>
+            <span class="pill" id="count"></span>
+          </div>
+          <p id="description"></p>
+          <div id="standing">
+            <div class="stats">
+              <div><small>DOTS</small><b id="dots"></b></div>
+              <div><small>Peer percentile</small><b id="rank"></b></div>
+              <div><small>Median DOTS</small><b id="median"></b></div>
+            </div>
+            <svg
+              id="plot"
+              viewBox="0 0 620 205"
+              role="img"
+              aria-label="Histogram of peer DOTS scores in ten-point bins. Orange line indicates your score."
+            ></svg>
+            <p class="fine">
+              Each bar counts lifters in a 10-point DOTS range. The orange line
+              marks your score.
+            </p>
+            <details open>
+              <summary>Simulate a best-lifter field</summary>
+              <div class="row">
+                <label
+                  >Rivals<select id="rivals">
+                    <option>4</option>
+                    <option selected>9</option>
+                    <option>19</option>
+                    <option>44</option>
+                    <option>59</option>
+                    <option>119</option>
+                  </select></label
+                >
+                <div><small>Outright wins</small><b id="wins"></b></div>
+                <div><small>Model odds</small><b id="chance"></b></div>
+              </div>
+              <p class="fine" id="sim"></p>
+            </details>
+          </div>
+        </article>
+      </section>
+      <section>
+        <article>
+          <h2>What if you switch gear?</h2>
+          <p id="conversion"></p>
+          <div id="estimates"></div>
+          <p class="fine">
+            Raw to equipped within 180 days, with bodyweight changing at most
+            5%. Training, selection and meet conditions can all affect the
+            difference. These estimates are exploratory.
+          </p>
+        </article>
+        <article>
+          <h2>What predicts the next meet?</h2>
+          <p id="prediction"></p>
+          <p class="call" id="cal"></p>
+          <details>
+            <summary>How to read the score</summary>
+            <p>
+              DOTS adjusts a total for bodyweight. The peer percentile adds
+              context for age and equipment. A 90 means a performance ranks
+              around the top tenth of its group. Equal ranks describe similar
+              standing, without implying equal physical strength.
+            </p>
+          </details>
+        </article>
+      </section>
+    </div>
+    <div id="simulator" hidden>
+      <section>
+        <aside>
+          <h2>Meet setup</h2>
+          <label
+            >Federation<select id="mf">
+              <option>USPA</option>
+              <option>USAPL</option>
+              <option>WRPF</option>
+            </select></label
+          >
+          <label
+            >Category<select id="mt">
+              <option value="T">Tested</option>
+              <option value="U">Untested / Unspecified</option>
+            </select></label
+          >
+          <label
+            >Total registrations<input
+              id="mn"
+              type="number"
+              min="10"
+              max="180"
+              step="1"
+              value="60"
+          /></label>
+          <div class="row">
+            <label
+              >Sex<select id="ms">
+                <option>M</option>
+                <option>F</option>
+              </select></label
+            >
+            <label>Equipment<select id="mg"></select></label>
+          </div>
+          <label>Age division<select id="md"></select></label>
+          <label
+            >Best Lifter field<select id="minField">
+              <option value="1">Any field size</option>
+              <option value="5">At least 5 finishers</option>
+            </select></label
+          >
+          <div class="row">
+            <label
+              >BW · kg<input
+                id="mb"
+                type="number"
+                value="98"
+                min="30"
+                max="300"
+                step="any"
+            /></label>
+            <label>Class · kg<select id="mc"></select></label>
+          </div>
+          <label
+            >Squat · kg<input
+              id="mq"
+              type="number"
+              value="275"
+              min="1"
+              max="650"
+              step="any"
+          /></label>
+          <div class="row">
+            <label
+              >Bench · kg<input
+                id="mp"
+                type="number"
+                value="165"
+                min="1"
+                max="650"
+                step="any"
+            /></label>
+            <label
+              >Deadlift · kg<input
+                id="ml"
+                type="number"
+                value="300"
+                min="1"
+                max="650"
+                step="any"
+            /></label>
+          </div>
+        </aside>
+        <article>
+          <div class="top">
+            <h2>Your projected meet</h2>
+            <button id="mreset">Reset example</button>
+          </div>
+          <p id="mnote" role="status"></p>
+          <div id="mreport">
+            <div class="stats" id="mstats">
+              <div><small>Best Lifter</small><b id="mBest"></b></div>
+              <div><small>Win class</small><b id="mWin"></b></div>
+              <div><small>Class podium</small><b id="mPod"></b></div>
+            </div>
+            <p id="mfield" class="call"></p>
+
+            <p id="mexpected"></p>
+            <h3>Same lifts, different meet sizes</h3>
+            <div class="meetRow">
+              <small>People</small><small>Best Lifter</small
+              ><small>Class win</small>
+            </div>
+            <div id="oddsLine"></div>
+            <h3>What would it take to win?</h3>
+            <p class="fine">
+              Minimum scores that clear each target in the historical model.
+              Totals round up in 2.5 kg steps at your bodyweight.
+            </p>
+            <div id="mtargets" class="scroll"></div>
+            <p class="fine" id="mfoot"></p>
+            <p id="mpersonal" class="fine"></p>
+          </div>
+        </article>
+      </section>
+      <article>
+        <div class="top">
+          <h2>How close were the forecasts?</h2>
+          <label style="flex: 0 0 190px"
+            >2025 results<select id="mview">
+              <option value="all">All supported pools</option>
+              <option value="pool">Selected category</option>
+            </select></label
+          >
+        </div>
+        <p>
+          We used 2022–24 US meets to forecast 2025 placements, giving the model
+          each entrant’s actual performance and the recorded meet size. This
+          checks the competition model. Predicting what someone will lift is a
+          separate question.
+        </p>
+        <div id="mvalid" class="scroll"></div>
+        <p id="merror" class="fine"></p>
+        <div class="top">
+          <h3>Did the odds hold up?</h3>
+          <label style="flex: 0 0 190px"
+            >Outcome<select id="mmetric">
+              <option value="best">Best Lifter · DOTS</option>
+              <option value="five">Best Lifter · 5+</option>
+              <option value="win">Class win</option>
+              <option value="podium">Podium</option>
+              <option value="solo">Uncontested</option>
+            </select></label
+          >
+        </div>
+        <div id="mcal"></div>
+        <p class="fine" id="mcoverage"></p>
+        <details>
+          <summary>How the simulator works and where it can miss</summary>
+          <p>
+            Each replay removes one historical finisher and compares your
+            projections with the remaining field. Larger weights go to meets
+            near your registration count. The archive supplies recorded
+            participants across all events, excluding listed no-shows. A
+            registration count can overstate attendance.
+          </p>
+          <p>
+            Best Lifter here means the highest DOTS among full-power finishers
+            in your division, sex, equipment and category. This is a
+            reconstructed result. The optional five-person minimum counts you
+            and is a scenario assumption. Class placement uses total. An equal
+            mark counts against you. Real rules and tiebreakers can differ.
+          </p>
+          <p>
+            Each forecast assumes you record a valid total. Class size includes
+            you and can include disqualified opponents assigned to that class.
+            One person can enter multiple divisions. An uncontested win counts,
+            and a field with fewer than four finishers guarantees a podium under
+            this model.
+          </p>
+          <p>
+            Results depend on the historical entrants. Nationals, invitationals
+            and local meets can draw very different fields. Predicted 100% means
+            every relevant replay was won. Sparse categories have limited
+            support, especially at extreme meet sizes. USAPL has only Tested
+            records in these pools. WRPF has no eligible US holdout here.
+          </p>
+        </details>
+      </article>
+    </div>
+    <footer>
+      Source · OpenPowerlifting project, www.openpowerlifting.org · Full-power
+      results only. The 2020–25 calculator uses the latest qualifying
+      performance per name and sex in that group. Tested indicates category
+      status. Untested / Unspecified means no tested flag. Calculator groups
+      under 100 are hidden. All calculations run locally.
+    </footer>
+  </main>
+  <script>
+    const report = __REPORT__;
+    const el = (id) => document.getElementById(id);
+    const show = (id, value) => (el(id).textContent = value);
+    function dots(sex, w, t) {
+      const male = sex === "M";
+      const c = male
+        ? [-307.75076, 24.0900756, -0.1918759221, 0.0007391293, -0.000001093]
+        : [-57.96288, 13.6175032, -0.1126655495, 0.0005158568, -0.0000010706];
+      w = Math.max(40, Math.min(male ? 210 : 150, w));
+      return (500 * t) / c.reduceRight((v, x) => v * w + x, 0);
+    }
+    function chart(hist, score) {
+      const max = Math.max(
+        700,
+        Math.ceil((Math.max(score, hist.at(-1)[0]) + 1) / 100) * 100,
+      );
+      const bins = Array(max / 10).fill(0);
+      for (const [x, n] of hist) bins[Math.floor(x / 10)] += n;
+      const peak = Math.max(...bins),
+        pixel = 590 / max,
+        at = 15 + score * pixel;
+      let svg = "";
+      for (let i = 0; i < bins.length; i++) {
+        const h = (140 * bins[i]) / peak;
+        svg +=
+          '<rect fill="#267765" x="' +
+          (15 + 10 * i * pixel) +
+          '" y="' +
+          (165 - h) +
+          '" width="' +
+          pixel * 10 * 0.9 +
+          '" height="' +
+          h +
+          '"><title>' +
+          i * 10 +
+          "–" +
+          (i * 10 + 9) +
+          " DOTS · " +
+          bins[i] +
+          " lifters</title></rect>";
+      }
+      for (let i = 0; i <= max; i += max > 800 ? 200 : 100)
+        svg +=
+          '<text x="' +
+          (15 + i * pixel) +
+          '" y="189" font-size="14" text-anchor="middle" fill="#405451">' +
+          i +
+          "</text>";
+      el("plot").innerHTML =
+        svg +
+        '<path stroke="#e65620" stroke-width="3" d="M' +
+        at +
+        ' 13V166"/><circle cx="' +
+        at +
+        '" cy="13" r="6" fill="#e65620"/>';
+    }
+    function simulate(p, n) {
+      let seed = 42,
+        wins = 0;
+      for (let i = 0; i < 10000; i++) {
+        let win = true;
+        for (let j = 0; j < n; j++) {
+          seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+          if (seed / 4294967296 >= p) {
+            win = false;
+            break;
+          }
+        }
+        wins += Number(win);
+      }
+      return wins;
+    }
+    function update() {
+      const s = el("sex").value,
+        g = el("gear").value,
+        a = +el("age").value,
+        w = +el("weight").value,
+        t = +el("total").value;
+      el("standing").hidden = true;
+      for (const key of ["description", "count", "conversion", "estimates"])
+        show(key, "");
+      if (
+        ["age", "weight", "total"].some(
+          (k) => !el(k).value || !el(k).validity.valid,
+        )
+      ) {
+        show(
+          "description",
+          "Use a whole age from 18 to 69, bodyweight 30–300 kg and total 50–1,500 kg.",
+        );
+        return;
+      }
+      const score = dots(s, w, t),
+        age = a < 24 ? "18–23" : a < 40 ? "24–39" : a < 50 ? "40–49" : "50–69";
+      const band = el("size").selectedIndex
+        ? ["≤60", "60–75", "75–90", "90–105", "105–120", ">120"][
+            [60, 75, 90, 105, 120, Infinity].findIndex((x) => w <= x)
+          ]
+        : "All";
+      const key = [s, g, age, el("pool").value, band];
+      const hist = report.groups[key.join("|")];
+      show(
+        "conversion",
+        g === "Raw"
+          ? "Estimated next total from your raw result. Average errors come from held-out 2025 lifters."
+          : "Select Raw to see predictions. Reverse conversions were not fitted.",
+      );
+      if (g === "Raw" && (score < 130 || score > 620)) {
+        show(
+          "conversion",
+          "Outside the typical DOTS range for this model. No conversion shown.",
+        );
+      }
+      if (g === "Raw" && score >= 130 && score <= 620)
+        for (const m of report.models) {
+          const x = [1, Math.log(t), Math.log(w), a / 10, Number(s === "F")];
+          const value =
+            t * Math.exp(x.reduce((sum, v, i) => sum + v * m.beta[i], 0));
+          const p = document.createElement("p");
+          p.className = "call";
+          p.textContent =
+            m.gear +
+            " · " +
+            Math.round(value) +
+            " kg estimated · " +
+            m.regression.toFixed(1) +
+            " kg mean absolute error (" +
+            m.test +
+            " test pairs)";
+          el("estimates").append(p);
+        }
+      if (!hist) {
+        show(
+          "description",
+          score.toFixed(1) +
+            " DOTS · Too few peers. Try all weights or a broader pool.",
+        );
+        return;
+      }
+      el("standing").hidden = false;
+      const cents = Math.round(score * 100);
+      const rounded =
+        cents % 200 === 50 ? Math.floor(cents / 100) : Math.round(cents / 100);
+      let low = 0,
+        same = 0,
+        n = 0,
+        median = 0,
+        seen = 0;
+      for (const [v, f] of hist) {
+        n += f;
+        if (v < rounded) low += f;
+        if (v === rounded) same = f;
+      }
+      for (const [v, f] of hist) {
+        seen += f;
+        if (seen >= n / 2) {
+          median = v;
+          break;
+        }
+      }
+      show("count", n.toLocaleString("en-US") + " peers");
+      show(
+        "description",
+        key.slice(0, 3).join(" · ") +
+          " years · " +
+          key[3] +
+          " pool · " +
+          (band === "All" ? "all weights" : band + " kg"),
+      );
+      show("dots", score.toFixed(1));
+      show("rank", ((100 * (low + same / 2)) / n).toFixed(1));
+      show("median", median);
+      chart(hist, score);
+      const rivals = +el("rivals").value,
+        p = low / n;
+      show("wins", simulate(p, rivals).toLocaleString("en-US") + " / 10k");
+      show("chance", (100 * p ** rivals).toFixed(2) + "%");
+      show(
+        "sim",
+        "Each simulation draws " +
+          rivals +
+          " independent rivals from this pool with replacement. Ties at whole DOTS lose. The exact chance assumes the same sampling model. Real rosters may be much stronger or weaker.",
+      );
+    }
+    const f = report.forecast;
+    show(
+      "prediction",
+      "Across " +
+        f.counts.reduce((x, y) => x + y).toLocaleString("en-US") +
+        " raw lifters in 2025, repeating the last score missed by " +
+        f.fixed[0] +
+        " DOTS on average. An adaptive strategy choosing among three forecasts missed by " +
+        f.adaptive +
+        ".",
+    );
+    show(
+      "cal",
+      "Across " +
+        report.scores.groups.length +
+        " groups, accounting for age and gear reduced the average distance of each group’s mean percentile from 50 from " +
+        report.scores.deviation[0].toFixed(1) +
+        " to " +
+        report.scores.deviation[1].toFixed(1) +
+        " points in the 2025 test.",
+    );
+    document
+      .querySelectorAll("#calculator input,#calculator select")
+      .forEach((node) => node.addEventListener("input", update));
+    update();
+    const study = report.study;
+    const filters = ["period", "fed", "eq", "sx", "ages", "weights"];
+    const labels = [
+      "Squat",
+      "Bench",
+      "Deadlift",
+      "Total",
+      "DOTS",
+      "Bodyweight",
+    ];
+    const colors = ["#00766c", "#b74519", "#6353a2", "#23373a"];
+    const cuts = [50, 75, 80, 90, 95, 99];
+    let selected = 90;
+    const num = (x) => x.toLocaleString("en-US");
+    const sign = (x) => (x > 0 ? "+" : "") + x.toFixed(1);
+    const metric = (x, i) =>
+      x * (el("units").value === "lb" && i !== 4 ? 2.20462262 : 1);
+    const band = (x, i) =>
+      sign(metric(x[0], i)) +
+      " [" +
+      sign(metric(x[1], i)) +
+      ", " +
+      sign(metric(x[2], i)) +
+      "]";
+    function table(id, head, rows) {
+      const root = el(id),
+        t = document.createElement("table");
+      for (const [r, row] of [head, ...rows].entries()) {
+        const tr = t.insertRow();
+        row.forEach((v, j) => {
+          const cell = document.createElement(r && j ? "td" : "th");
+          cell.textContent = v;
+          tr.append(cell);
+        });
+      }
+      root.replaceChildren(t);
+    }
+    function lineChart(rows) {
+      const values = Object.values(rows).flatMap((r) =>
+        r.stats.slice(0, 4).map((m) => m[2]),
+      );
+      const step = Math.max(
+        2,
+        Math.ceil((Math.max(0, ...values) - Math.min(0, ...values)) / 5),
+      );
+      const lo = Math.floor(Math.min(0, ...values) / step) * step,
+        hi = Math.max(step, Math.ceil(Math.max(0, ...values) / step) * step);
+      const x = (i) => 62 + 81 * i,
+        y = (v) => 243 - (216 * (v - lo)) / (hi - lo);
+      let src =
+        '<rect x="' +
+        (x(cuts.indexOf(selected)) - 17) +
+        '" y="16" width="34" height="237" fill="#edf4e6"/>';
+      for (let k = lo; k <= hi; k += step)
+        src +=
+          '<text x="45" y="' +
+          (y(k) + 5) +
+          '" text-anchor="end">' +
+          k +
+          '%</text><path d="M52 ' +
+          y(k) +
+          'H485" stroke="' +
+          (k === 0 ? "#829d92" : "#dce6e0") +
+          '"/>';
+      cuts.forEach(
+        (c, i) =>
+          (src +=
+            '<text x="' +
+            x(i) +
+            '" y="276" text-anchor="middle" fill="' +
+            (rows[c] ? "#17352c" : "#9ca9a1") +
+            '">P' +
+            c +
+            "+</text>"),
+      );
+      colors.forEach((color, j) => {
+        let path = "",
+          points = "";
+        cuts.forEach((c, i) => {
+          if (!rows[c]) return;
+          const v = rows[c].stats[j][2];
+          path += (path ? "L" : "M") + x(i) + " " + y(v);
+          points +=
+            '<circle cx="' +
+            x(i) +
+            '" cy="' +
+            y(v) +
+            '" fill="' +
+            color +
+            '" stroke="white" r="' +
+            (selected === c ? 6 : 4) +
+            '"><title>' +
+            labels[j] +
+            " · P" +
+            c +
+            "+ " +
+            sign(v) +
+            "%</title></circle>";
+        });
+        src +=
+          '<path stroke="' +
+          color +
+          '" fill="none" stroke-width="2.7" d="' +
+          path +
+          '"/>' +
+          points;
+      });
+      el("trend").innerHTML = src;
+    }
+    function studyUpdate() {
+      const key = filters.map((k) => el(k).value).join("|"),
+        g = study.grid[key];
+      if (g && !g.rows[selected])
+        selected = Math.max(...Object.keys(g.rows).map(Number));
+      for (const b of el("levels").children) {
+        b.disabled = !g?.rows[b.value];
+        b.setAttribute("aria-pressed", +b.value === selected && !b.disabled);
+      }
+      el("output").hidden = !g;
+      if (!g) {
+        show(
+          "summary",
+          "Too few lifters for this combination. Widen the age, equipment or weight filters.",
+        );
+        return;
+      }
+      const r = g.rows[selected];
+      show(
+        "summary",
+        "P" +
+          selected +
+          "+ · Tested: " +
+          num(r.n[0]) +
+          " of " +
+          num(g.base[0]) +
+          " at " +
+          r.cut[0] +
+          " DOTS or higher. Untested / Unspecified: " +
+          num(r.n[1]) +
+          " of " +
+          num(g.base[1]) +
+          " at " +
+          r.cut[1] +
+          " DOTS or higher.",
+      );
+      lineChart(g.rows);
+      show("titleRow", "Top " + (100 - selected) + "% · group means");
+      table(
+        "counts",
+        ["Measure", "T", "U", "Gap % [95% CI]"],
+        r.stats.map(([t, u, v, l, h], i) => [
+          labels[i],
+          metric(t, i).toFixed(1),
+          metric(u, i).toFixed(1),
+          sign(v) + " [" + sign(l) + ", " + sign(h) + "]",
+        ]),
+      );
+      show(
+        "difference",
+        g.change
+          ? "Change in the gap from P50+ to P90+, in percentage points. " +
+              g.change
+                .slice(0, 4)
+                .map(
+                  ([v, e], i) =>
+                    labels[i] + " " + sign(v) + " (±" + e.toFixed(1) + ")",
+                )
+                .join(" · ") +
+              "."
+          : "A P90+ comparison requires at least 30 lifters per tail.",
+      );
+      el("adjustment").hidden = key !== "2023–25|USPA|Raw|M|All|All";
+      show(
+        "adjustTitle",
+        "How much remains after adjustment? · P" + selected + "+",
+      );
+      table(
+        "adjustTable",
+        ["Measure", "Observed U − T", "Adjusted U − T [95% CI]"],
+        study.adjusted[selected].map((a, i) => [
+          labels[i] + (i === 4 ? "" : " · " + el("units").value),
+          sign(metric(r.stats[i][1] - r.stats[i][0], i)),
+          band(a, i),
+        ]),
+      );
+    }
+    table(
+      "revisit",
+      ["Period", "Gear", "T / U", "Squat", "Bench", "Deadlift", "Total"],
+      [
+        [
+          "2022 notebook",
+          "Mixed",
+          "Resampled",
+          "+10.8%",
+          "+13.4%",
+          "+4.2%",
+          "+8.7%",
+        ],
+        ...study.sensitivity.map(([gear, period, t, u, ...values]) => [
+          period,
+          gear,
+          num(t) + " / " + num(u),
+          ...values.slice(0, 4).map((x) => sign(x) + "%"),
+        ]),
+      ],
+    );
+    for (const c of cuts) {
+      const b = document.createElement("button");
+      b.textContent = "P" + c + "+";
+      b.value = c;
+      b.onclick = () => {
+        selected = c;
+        studyUpdate();
+      };
+      el("levels").append(b);
+    }
+    el("legend").innerHTML = colors
+      .map((c, i) => '<span style="color:' + c + '">● ' + labels[i] + "</span>")
+      .join(" ");
+    el("resetStudy").onclick = () => {
+      for (const id of filters) el(id).selectedIndex = 0;
+      selected = 90;
+      studyUpdate();
+    };
+    for (const id of filters) el(id).onchange = studyUpdate;
+    el("units").onchange = studyUpdate;
+    function fieldOdds(model, n, idx, mark) {
+      const samples = [];
+      let mass = 0,
+        eligible = 0,
+        won = 0,
+        expected = 0,
+        alone = 0,
+        count = 0,
+        nearN = 0;
+      for (const row of model.rows) {
+        const [bin, k, solo, rivals] = row,
+          w = Math.exp(-0.5 * (Math.log(bin / n) / 0.28) ** 2);
+        if (Math.abs(Math.log(bin / n)) < 0.28) nearN += k;
+        mass += w * k;
+        alone += w * solo;
+        count += w * rivals;
+
+        const dist = row[idx];
+        for (let i = 0; i < dist.length; i += 2) {
+          const rival = dist[i],
+            m = w * dist[i + 1];
+          if (rival < 0) continue;
+          eligible += m;
+          if (rival < mark) won += m;
+          expected += Math.max(mark, rival) * m;
+          samples.push([rival, m]);
+        }
+      }
+      samples.sort((a, b) => a[0] - b[0]);
+      function target(p) {
+        let acc = 0;
+        for (const [r, m] of samples) {
+          acc += m;
+          if (acc >= mass * (p - 1e-12)) return r === 0 ? 0 : r + 1;
+        }
+        return null;
+      }
+      return {
+        odds: won / mass,
+        qualified: eligible / mass,
+        expected: eligible ? expected / eligible / 100 : null,
+        solo: alone / mass,
+        rivals: count / mass,
+        nearN,
+        target,
+      };
+    }
+    function nextTotal(cents, coefficient) {
+      if (cents === null) return "Unavailable";
+      if (!cents) return "Any valid total";
+      return (
+        (
+          2.5 * Math.max(1, Math.ceil((cents - 0.5) / (250 * coefficient)))
+        ).toFixed(1) + " kg"
+      );
+    }
+    const archive = report.meets;
+    const pct = (p) => (p * 100).toFixed(1) + "%";
+    const opts = (id, items, fallback) => {
+      const node = el(id),
+        last = node.value;
+      node.replaceChildren(...items.map((x) => new Option(x, x)));
+      node.value = items.includes(last)
+        ? last
+        : items.includes(fallback)
+          ? fallback
+          : items[0];
+    };
+    const mv = (id) => el(id).value;
+    const federation = () => mv("mf") + " " + mv("mt");
+    function setupMeet() {
+      const usa = mv("mf") === "USAPL";
+      el("mt").options[1].disabled = usa;
+      if (usa) el("mt").value = "T";
+      const prefix = federation() + "|" + mv("ms") + "|";
+      const keys = Object.keys(archive.division)
+        .filter((k) => k.startsWith(prefix))
+        .map((k) => k.split("|"));
+      opts("mg", [...new Set(keys.map((k) => k[2]))], "Raw");
+      opts(
+        "md",
+        keys.filter((k) => k[2] === mv("mg")).map((k) => k[3]),
+        "Open",
+      );
+      const limits = [
+        40, 44, 48, 52, 56, 60, 67.5, 75, 82.5, 90, 100, 110, 125, 140,
+      ];
+      const top =
+        mv("ms") === "M" ? 140 : usa ? 100 : mv("mf") === "USPA" ? 110 : 140;
+      const classes = limits
+        .filter((v) => v <= top)
+        .map(String)
+        .concat(top + "+");
+      opts("mc", ["Auto", ...classes], "Auto");
+      meetUpdate();
+    }
+    function meetUpdate() {
+      const n = +mv("mn"),
+        sex = mv("ms"),
+        bw = +mv("mb");
+      const t = +mv("mq") + +mv("mp") + +mv("ml");
+      el("mreport").hidden = true;
+      validateMeet();
+      if (
+        [...el("simulator").querySelectorAll("input")].some(
+          (node) => !node.value || !node.validity.valid,
+        ) ||
+        t > 1500 ||
+        t < 50
+      ) {
+        show(
+          "mnote",
+          "Enter 10–180 participants, a valid bodyweight (30–300 kg) and three positive lifts totaling 50–1,500 kg.",
+        );
+        return;
+      }
+      const cls =
+        mv("mc") === "Auto"
+          ? [...el("mc").options].find(
+              (o) => parseFloat(o.value) >= bw || o.value.endsWith("+"),
+            ).value
+          : mv("mc");
+      if (
+        (cls.endsWith("+") && bw <= parseFloat(cls)) ||
+        (!cls.endsWith("+") && bw > +cls)
+      ) {
+        show(
+          "mnote",
+          "Bodyweight falls outside that class. Choose Auto or change the class.",
+        );
+        return;
+      }
+      const dk = [federation(), sex, mv("mg"), mv("md")].join("|");
+      const div = archive.division[dk],
+        group = archive.classes[dk + "|" + cls];
+      if (!div) {
+        show("mnote", "Insufficient history for this division.");
+        return;
+      }
+      const coeff = dots(sex, bw, 1),
+        score = Math.round(t * coeff * 100);
+      const five = mv("minField") === "5";
+      const best = fieldOdds(div, n, five ? 5 : 4, score);
+      const win = group && fieldOdds(group, n, 4, Math.round(t * 100)),
+        pod = group && fieldOdds(group, n, 5, Math.round(t * 100));
+      el("mreport").hidden = false;
+      show(
+        "mnote",
+        t.toFixed(1) +
+          " kg total · " +
+          (score / 100).toFixed(2) +
+          " DOTS · " +
+          cls +
+          " kg class · " +
+          n +
+          " registered including you",
+      );
+      show("mBest", pct(best.odds));
+      show("mWin", win ? pct(win.odds) : "—");
+      show("mPod", pod ? pct(pod.odds) : "—");
+      show(
+        "mfield",
+        win
+          ? "Expected class size: " +
+              (win.rivals + 1).toFixed(1) +
+              " including you. Expected rivals: " +
+              win.rivals.toFixed(1) +
+              ". Chance of being uncontested: " +
+              pct(win.solo) +
+              "."
+          : "Class history is below 100 finishers or 20 meets. Only the division forecast is available.",
+      );
+      show(
+        "mexpected",
+        "Mean winning marks with you in the field: " +
+          (best.expected === null
+            ? "no qualifying fields"
+            : best.expected.toFixed(1) + " DOTS") +
+          (win ? " · " + win.expected.toFixed(1) + " kg in class" : "") +
+          "." +
+          (five
+            ? " Only " +
+              pct(best.qualified) +
+              " of fields qualify for the award. The DOTS average uses qualifying fields."
+            : ""),
+      );
+      const line = el("oddsLine");
+      line.replaceChildren();
+      for (const size of [...new Set([45, 60, 120, n])].sort((a, b) => a - b)) {
+        const left = fieldOdds(div, size, five ? 5 : 4, score);
+        const right = win && fieldOdds(group, size, 4, Math.round(t * 100));
+        const pair = document.createElement("div");
+        pair.className = "meetRow";
+        const label = document.createElement("strong");
+        label.textContent = size + (size === n ? " ✓" : "");
+        pair.append(label);
+        for (const [i, forecast] of [left, right].entries()) {
+          const cell = document.createElement("div");
+          if (forecast) {
+            cell.textContent = pct(forecast.odds);
+            cell.style.background =
+              "linear-gradient(to right," +
+              (i ? "#f6d3ae" : "#bce6d5") +
+              " " +
+              forecast.odds * 100 +
+              "%, #f4f6f3 0)";
+          } else cell.textContent = "—";
+          pair.append(cell);
+        }
+        line.append(pair);
+      }
+      const v = archive.validation;
+      const local = [
+        [(five ? v.five : v.best).groups[dk], "Best Lifter"],
+        [v.win.groups[dk + "|" + cls], "class win"],
+      ].filter(([a]) => a);
+      show(
+        "mpersonal",
+        local.length
+          ? "2025 results for the selected groups across all roster sizes. " +
+              local
+                .map(
+                  ([[entries, p, y], label]) =>
+                    label +
+                    " (" +
+                    num(entries) +
+                    " entries): " +
+                    p.toFixed(1) +
+                    "% forecast, " +
+                    y.toFixed(1) +
+                    "% observed",
+                )
+                .join(" · ") +
+              "."
+          : "Fewer than 30 validation entries for these groups. No group-specific check is available.",
+      );
+
+      table(
+        "mtargets",
+        ["Chance", "Best · DOTS", "Best · total", "Class · total"],
+        [25, 50, 75, 90, 95, 99].map((p) => {
+          const b = best.target(p / 100);
+          return [
+            p + "%",
+            b === null
+              ? "Unavailable"
+              : b === 0
+                ? "Any valid score"
+                : (b / 100).toFixed(2),
+            nextTotal(b, coeff),
+            win ? nextTotal(win.target(p / 100), 1) : "—",
+          ];
+        }),
+      );
+      show(
+        "mfoot",
+        "History: " +
+          num(div.n) +
+          " division entries across " +
+          num(div.meets) +
+          " meets" +
+          (win
+            ? ", " +
+              num(group.n) +
+              " class entries across " +
+              num(group.meets) +
+              " meets"
+            : "") +
+          ". " +
+          (best.nearN < 50 || (win && win.nearN < 50)
+            ? "Few comparable roster sizes. Treat these odds cautiously. "
+            : "") +
+          "A valid total can be enough when rivals are absent or fail to total. Treat extreme targets as rough estimates.",
+      );
+    }
+    function validateMeet() {
+      const v = archive.validation,
+        one = mv("mview") === "pool";
+      const results = (k) => (one ? v[k].pools[federation()] : v[k]);
+      const list = ["best", "five", "win", "podium", "solo"],
+        names = [
+          "Highest DOTS",
+          "Highest DOTS · 5+",
+          "Class winner",
+          "Podium",
+          "Uncontested",
+        ];
+      if (!results("best")) {
+        show(
+          "mvalid",
+          "No eligible 2025 sample for this pool. Choose All supported pools to see the overall test.",
+        );
+        for (const id of ["mcal", "mcoverage", "merror"]) show(id, "");
+        return;
+      }
+      table(
+        "mvalid",
+        [
+          "Outcome",
+          "Entries",
+          "Meets",
+          "Forecast",
+          "Observed",
+          "Brier",
+          "Baseline",
+        ],
+        list.map((k, i) => {
+          const r = results(k);
+          if (!r) return [names[i], "—", "—", "—", "—", "—", "—"];
+          const [n, p, y] = r.overall;
+          return [
+            names[i],
+            num(n),
+            num(r.meets),
+            p.toFixed(1) + "%",
+            y.toFixed(1) + "%",
+            r.brier.toFixed(3),
+            r.baseline.toFixed(3),
+          ];
+        }),
+      );
+      show(
+        "merror",
+        "Lower Brier scores mean smaller probability errors. The baseline always predicts the historical rate for that category. Class and podium use posted places. Highest DOTS and uncontested status are reconstructed. Entries can repeat across divisions.",
+      );
+      const key = mv("mmetric"),
+        r = results(key);
+      if (!r) {
+        show("mcal", "No holdout available.");
+        show("mcoverage", "");
+        return;
+      }
+      table(
+        "mcal",
+        [
+          "Forecast range",
+          "Entries",
+          "Mean forecast",
+          "Observed",
+          "Error (points)",
+        ],
+        r.bins.map(([n, p, y]) => {
+          const low = Math.min(80, 20 * Math.floor(p / 20));
+          return [
+            low + "–" + (low + 20) + "%",
+            num(n),
+            p.toFixed(1) + "%",
+            y.toFixed(1) + "%",
+            sign(p - y),
+          ];
+        }),
+      );
+      show(
+        "mcoverage",
+        r.coverage
+          ? "The 90% target cleared the strongest remaining rival in " +
+              r.coverage[3].toFixed(1) +
+              "% of the 2025 replays. This checks the score threshold, independent of the lifter’s actual result."
+          : "Positive errors mean the model was too optimistic about this outcome.",
+      );
+    }
+    for (const id of ["mf", "mt", "ms", "mg"]) el(id).onchange = setupMeet;
+    for (const id of ["mc", "md", "minField"]) el(id).onchange = meetUpdate;
+    for (const node of el("simulator").querySelectorAll("input"))
+      node.oninput = meetUpdate;
+    for (const id of ["mview", "mmetric"]) el(id).onchange = validateMeet;
+    el("mreset").onclick = () => {
+      for (const node of el("simulator").querySelectorAll("input"))
+        node.value = node.defaultValue;
+      for (const node of el("simulator").querySelectorAll("select"))
+        node.selectedIndex = 0;
+      el("md").value = "Open";
+      setupMeet();
+    };
+    setupMeet();
+
+    function tab(st) {
+      el("simulator").hidden = st !== null;
+      el("meetBtn").setAttribute("aria-pressed", st === null);
+      if (st === null) {
+        el("study").hidden = el("calculator").hidden = true;
+        for (const id of ["studyBtn", "calcBtn"])
+          el(id).setAttribute("aria-pressed", false);
+        show("heading", "What will it take to win?");
+        show(
+          "intro",
+          "Replay historical US meets with your projected lifts. Compare Best Lifter by DOTS with weight-class placement by total.",
+        );
+        return;
+      }
+      el("study").hidden = !st;
+      el("calculator").hidden = st;
+      el("studyBtn").setAttribute("aria-pressed", st);
+      el("calcBtn").setAttribute("aria-pressed", !st);
+      show(
+        "heading",
+        st ? "Where does the gap widen?" : "How does your total stack up?",
+      );
+      show(
+        "intro",
+        st
+          ? "Compare lift performances across tested and unspecified categories. The archive records meet categories, not individual drug use."
+          : "Enter a total in kilograms to compare your DOTS score with other lifters.",
+      );
+    }
+    el("meetBtn").onclick = () => tab(null);
+    el("studyBtn").onclick = () => tab(true);
+    el("calcBtn").onclick = () => tab(false);
+    studyUpdate();
+    tab(true);
+  </script>
+</html>
